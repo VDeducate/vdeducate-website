@@ -131,6 +131,17 @@ a.rs:hover{border-color:var(--pri)}
 .vr{flex:0 0 220px;scroll-snap-align:start;margin:0}.vr .vbox{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--deep);box-shadow:0 12px 28px rgba(0,0,0,.16)}
 .vr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vr figcaption{margin-top:8px;font-weight:700;font-size:14px}.vr figcaption small{display:block;font-weight:500;color:var(--mute)}
 @media(max-width:600px){.vr{flex-basis:70%}}
+button.rs{font:inherit;text-align:left;cursor:pointer}button.rs:hover{border-color:var(--pri)}
+.rdlg{width:min(620px,94vw);max-height:86vh;border:0;border-radius:20px;padding:0;box-shadow:0 30px 80px rgba(0,0,0,.3);color:var(--ink);background:var(--card,#fff)}
+.rdlg::backdrop{background:rgba(10,30,28,.55)}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:var(--pri);color:#fff;position:sticky;top:0}
+.rhead h3{margin:0;color:#fff;font-size:19px}.rclose{background:rgba(255,255,255,.15);color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 0}.rtabs:empty{display:none}
+.rtabs button{font:600 14px inherit;font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.rtabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.rbody{padding:8px 20px 22px}.rtype{margin-top:14px}.rtype h4{margin:0 0 6px;font-size:15px;color:var(--pri);text-transform:uppercase;letter-spacing:.05em}
+.rfile{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);margin-bottom:6px}
+.rfile:hover{border-color:var(--pri)}.rfile span{flex:1;min-width:0}.rfile b{color:var(--pri);white-space:nowrap;font-size:14px}.rnone{margin:0;color:var(--mute);font-size:14px;padding:8px 14px;border:1px dashed var(--line);border-radius:12px}
 </style>
 </head>
 <body>
@@ -183,6 +194,7 @@ a.rs:hover{border-color:var(--pri)}
 <h2>Free resources</h2>
 <p class="lead">Free worksheets, question banks and sample papers – download karein aur ghar par practice karein.</p>
 <div class="res" id="res"></div>
+<dialog class="rdlg" id="rdlg"><div class="rhead"><h3></h3><button type="button" class="rclose" aria-label="Close">✕</button></div><div class="rtabs"></div><div class="rbody"></div></dialog>
 <p class="note" style="margin-top:16px">Kuch specific chahiye? <a href="https://wa.me/918287042485?text=Hello%20VD%20Education!%20Mujhe%20worksheet%20chahiye%3A%20" target="_blank" rel="noopener">WhatsApp par request karein</a></p>
 </div></section>
 
@@ -244,21 +256,40 @@ a.rs:hover{border-color:var(--pri)}
 <a class="wa" href="https://wa.me/918287042485" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
-/* FREE RESOURCES – har class ka Google Drive folder link yahan daalein */
-const RESOURCES=[
- {name:"Class 1–5",note:"Worksheets · Practice sheets",link:""},
- {name:"Class 6–8",note:"Worksheets · Question banks",link:""},
- {name:"Class 9",note:"Question banks · Tests",link:""},
- {name:"Class 10",note:"Maths Sample Paper 2026–27 (CBSE pattern)",link:"https://vdeducate.com/resources/class10-maths-sample-paper-2026-27.pdf"},
- {name:"Class 10 · Solutions",note:"Maths Sample Paper 2026–27 – Answer key",link:"https://vdeducate.com/resources/class10-maths-sample-paper-2026-27-solutions.pdf"},
- {name:"Class 11",note:"Chapter-wise questions · Tests",link:""},
- {name:"Class 12",note:"Board sample papers · Question banks",link:""},
- {name:"CUET",note:"Practice papers",link:""},
- {name:"Spoken English",note:"Daily practice sheets",link:""}
+/* ===== FREE RESOURCES =====
+   Nayi file jodne ke liye: PDF ko /resources folder mein rakhein aur FILES mein ek line jodein.
+   type: "Notes" | "Worksheets" | "Tests" | "Sample Papers" | "Solutions" */
+const GROUPS=[
+ {name:"Class 1–5",classes:["Class 1","Class 2","Class 3","Class 4","Class 5"]},
+ {name:"Class 6–8",classes:["Class 6","Class 7","Class 8"]},
+ {name:"Class 9",classes:["Class 9"]},
+ {name:"Class 10",classes:["Class 10"]},
+ {name:"Class 11",classes:["Class 11"]},
+ {name:"Class 12",classes:["Class 12"]},
+ {name:"CUET",classes:["CUET"]},
+ {name:"Spoken English",classes:["Spoken English"]}
 ];
-{const box=document.getElementById('res'),ic='<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg></span>';
-RESOURCES.forEach(r=>{const ok=/^https:\/\//.test(r.link),el=document.createElement(ok?'a':'div');el.className='rs'+(ok?'':' off');if(ok){el.href=r.link;el.target='_blank';el.rel='noopener'}
-el.innerHTML=ic+'<b></b><small></small><span class="go"></span>';el.querySelector('b').textContent=r.name;el.querySelector('small').textContent=r.note;el.querySelector('.go').textContent=ok?'Download karein →':'Jaldi aa raha hai';box.append(el)})}
+const FILES=[
+ {cls:"Class 8",type:"Worksheets",title:"Science Ch 7 – Particulate Nature of Matter",link:"resources/class8-science-ch7-worksheet.pdf"},
+ {cls:"Class 8",type:"Tests",title:"Science Ch 7 – Chapter Test (40 marks)",link:"resources/class8-science-ch7-test.pdf"},
+ {cls:"Class 10",type:"Sample Papers",title:"Maths Sample Paper 2026–27 (CBSE pattern)",link:"resources/class10-maths-sample-paper-2026-27.pdf"},
+ {cls:"Class 10",type:"Solutions",title:"Maths Sample Paper 2026–27 – Answer key",link:"resources/class10-maths-sample-paper-2026-27-solutions.pdf"}
+];
+const TYPES=["Notes","Worksheets","Tests","Sample Papers","Solutions"];
+{const box=document.getElementById('res'),dlg=document.getElementById('rdlg'),ic='<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg></span>';
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showClass(g,c){dlg.querySelectorAll('.rtabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+ dlg.querySelector('.rbody').innerHTML=TYPES.map(t=>{const f=FILES.filter(x=>x.cls===c&&x.type===t);
+  return '<div class="rtype"><h4>'+t+'</h4>'+(f.length?f.map(x=>'<a class="rfile" href="'+esc(x.link)+'" target="_blank" rel="noopener"><span>'+esc(x.title)+'</span><b>Download ↓</b></a>').join(''):'<p class="rnone">Jaldi aa raha hai</p>')+'</div>'}).join('')}
+function open(g){dlg.querySelector('h3').textContent=g.name+' – Free resources';
+ const tabs=dlg.querySelector('.rtabs');tabs.innerHTML=g.classes.length>1?g.classes.map(c=>'<button type="button" data-c="'+c+'">'+c+'</button>').join(''):'';
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>showClass(g,b.dataset.c));
+ const withFiles=g.classes.filter(c=>FILES.some(f=>f.cls===c));showClass(g,(withFiles.length?withFiles[withFiles.length-1]:g.classes[0]));
+ dlg.showModal()}
+dlg.querySelector('.rclose').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+GROUPS.forEach(g=>{const n=FILES.filter(f=>g.classes.includes(f.cls)).length,el=document.createElement('button');el.type='button';el.className='rs'+(n?'':' off');
+el.innerHTML=ic+'<b></b><small></small><span class="go"></span>';el.querySelector('b').textContent=g.name;el.querySelector('small').textContent='Notes · Worksheets · Tests';
+el.querySelector('.go').textContent=n?(n+(n>1?' files':' file')+' · Kholein →'):'Jaldi aa raha hai';el.onclick=()=>open(g);box.append(el)})}
 </script>
 <script>{
 const rvs=document.getElementById('rvs'),step=()=>{const c=rvs.querySelector('.rv');return c?c.offsetWidth+16:300};
