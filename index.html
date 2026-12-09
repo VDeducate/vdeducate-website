@@ -270,6 +270,9 @@ const GROUPS=[
  {name:"Spoken English",classes:["Spoken English"]}
 ];
 const FILES=[
+ {cls:"Class 11",type:"Videos",title:"Conic Sections, Misc. Exercise Q5 – animated solution",link:"resources/videos/class11-conics-misc-q5.mp4"},
+ {cls:"Class 11",type:"Videos",title:"Conic Sections, Misc. Exercise Q7 – animated solution",link:"resources/videos/class11-conics-misc-q7.mp4"},
+ {cls:"Class 11",type:"Videos",title:"Conic Sections, Misc. Exercise Q8 – animated solution",link:"resources/videos/class11-conics-misc-q8.mp4"},
  {cls:"Class 7",type:"Worksheets",title:"Science Ch 4 – The World of Metals and Non-metals (notes + worksheet + answers)",link:"resources/class7-science-ch4-metals-nonmetals-worksheet.pdf"},
  {cls:"Class 11",type:"Worksheets",title:"Maths – Combined: P&C, Straight Lines, Conic Sections (35 Qs, with solutions)",link:"resources/class11-maths-pnc-lines-conics-worksheet.pdf"},
  {cls:"Class 11",type:"Worksheets",title:"Maths – Conic Sections: exam prep worksheet (33 Qs, with solutions)",link:"resources/class11-maths-conic-sections-worksheet.pdf"},
@@ -287,12 +290,12 @@ const FILES=[
  {cls:"Class 10",type:"Sample Papers",title:"Maths Sample Paper 2026–27 (CBSE pattern)",link:"resources/class10-maths-sample-paper-2026-27.pdf"},
  {cls:"Class 10",type:"Solutions",title:"Maths Sample Paper 2026–27 – Answer key",link:"resources/class10-maths-sample-paper-2026-27-solutions.pdf"}
 ];
-const TYPES=["Notes","Worksheets","Tests","Sample Papers","Solutions"];
+const TYPES=["Notes","Worksheets","Tests","Sample Papers","Solutions","Videos"];
 {const box=document.getElementById('res'),dlg=document.getElementById('rdlg'),ic='<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg></span>';
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function showClass(g,c){dlg.querySelectorAll('.rtabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
  dlg.querySelector('.rbody').innerHTML=TYPES.map(t=>{const f=FILES.filter(x=>x.cls===c&&x.type===t);
-  return '<div class="rtype"><h4>'+t+'</h4>'+(f.length?f.map(x=>'<a class="rfile" href="'+esc(x.link)+'" target="_blank" rel="noopener"><span>'+esc(x.title)+'</span><b>Download ↓</b></a>').join(''):'<p class="rnone">Jaldi aa raha hai</p>')+'</div>'}).join('')}
+  return '<div class="rtype"><h4>'+t+'</h4>'+(f.length?f.map(x=>'<a class="rfile" href="'+esc(x.link)+'" target="_blank" rel="noopener"><span>'+esc(x.title)+'</span><b>'+(x.type==="Videos"?'Watch ▶':'Download ↓')+'</b></a>').join(''):'<p class="rnone">Jaldi aa raha hai</p>')+'</div>'}).join('')}
 function open(g){dlg.querySelector('h3').textContent=g.name+' – Free resources';
  const tabs=dlg.querySelector('.rtabs');tabs.innerHTML=g.classes.length>1?g.classes.map(c=>'<button type="button" data-c="'+c+'">'+c+'</button>').join(''):'';
  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>showClass(g,b.dataset.c));
